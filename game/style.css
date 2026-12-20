@@ -1,0 +1,147 @@
+:root {
+  --ink: #17303c;
+  --paper: #fff6e3;
+  --gold: #ffb63d;
+  --teal: #14635f;
+  --panel: rgba(16, 42, 52, 0.72);
+  --panel-line: rgba(255, 214, 150, 0.45);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0d2733; }
+body { font-family: Georgia, "Times New Roman", serif; color: var(--paper); }
+#stage { position: fixed; inset: 0; }
+#sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hidden { display: none !important; }
+
+/* ---------- HUD ---------- */
+#hud { position: absolute; inset: 0; pointer-events: none; }
+.hud-top {
+  position: absolute; top: 14px; left: 18px; right: 18px;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+}
+.brand-chip, .mail-chip {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--panel); border: 1px solid var(--panel-line);
+  border-radius: 12px; padding: 8px 14px; backdrop-filter: blur(3px);
+  box-shadow: 0 6px 22px rgba(0,0,0,.28);
+}
+.brand-chip strong { letter-spacing: .14em; font-size: 15px; display: block; }
+.brand-chip small, .mail-chip small { opacity: .75; letter-spacing: .12em; font-size: 10px; display: block; }
+.mail-chip { flex-direction: column; align-items: flex-end; gap: 1px; }
+.mail-chip strong { font-size: 24px; color: var(--gold); line-height: 1; }
+.stamp {
+  font-size: 22px; color: var(--ink); background: var(--gold);
+  width: 38px; height: 38px; border-radius: 8px;
+  display: grid; place-items: center; transform: rotate(-6deg);
+  border: 2px dashed rgba(23,48,60,.55);
+}
+.compass-wrap {
+  position: relative; width: min(420px, 38vw); height: 34px; overflow: hidden;
+  background: var(--panel); border: 1px solid var(--panel-line); border-radius: 17px;
+}
+#compass {
+  position: absolute; top: 7px; left: 50%; width: 2160px; height: 20px;
+  font: 700 15px/1 "Trebuchet MS", sans-serif; color: #ffe9bd;
+}
+#compass span { position: absolute; transform: translateX(-50%); }
+.compass-needle {
+  position: absolute; left: 50%; top: 2px; width: 2px; height: 30px;
+  background: var(--gold); transform: translateX(-1px);
+}
+.instruments {
+  position: absolute; left: 18px; right: 18px; bottom: 16px;
+  display: flex; gap: 12px; justify-content: center;
+}
+.gauge {
+  min-width: 148px; background: var(--panel); border: 1px solid var(--panel-line);
+  border-radius: 14px; padding: 9px 14px 11px; text-align: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,.3);
+}
+.gauge small { display: block; letter-spacing: .18em; font-size: 10px; opacity: .78; }
+.gauge strong { font: 800 31px/1.05 "Trebuchet MS", sans-serif; color: #fff; }
+.gauge span { font-size: 11px; opacity: .8; margin-left: 4px; }
+.gauge .bar { height: 6px; margin-top: 7px; border-radius: 3px; background: rgba(255,255,255,.16); overflow: hidden; }
+.gauge .bar i { display: block; height: 100%; width: 40%; border-radius: 3px; background: linear-gradient(90deg, #57c7a3, var(--gold)); transition: width .12s linear; }
+.gauge.fuel .bar i { background: linear-gradient(90deg, #e4572e, var(--gold)); }
+#objective {
+  position: absolute; top: 74px; left: 50%; transform: translateX(-50%);
+  background: rgba(23,48,60,.55); border: 1px solid var(--panel-line);
+  padding: 6px 16px; border-radius: 999px; font-size: 15px; letter-spacing: .04em;
+}
+#objective b { color: var(--gold); margin-left: 8px; }
+#toast {
+  position: absolute; top: 34%; left: 50%; transform: translate(-50%, -50%);
+  font-size: clamp(26px, 4.4vw, 46px); font-weight: 700; letter-spacing: .06em;
+  color: #fff3d6; text-shadow: 0 3px 18px rgba(0,0,0,.55); text-align: center;
+}
+#stall {
+  position: absolute; bottom: 132px; left: 50%; transform: translateX(-50%);
+  color: #ffd9d2; background: rgba(150, 32, 18, .72); border: 1px solid #ff9a86;
+  padding: 6px 18px; border-radius: 8px; letter-spacing: .14em; font-weight: 700;
+  animation: blink .55s steps(2) infinite;
+}
+@keyframes blink { 50% { opacity: .45; } }
+
+/* ---------- Menu / debrief ---------- */
+#menu, #debrief {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: linear-gradient(180deg, rgba(10,30,42,.12), rgba(10,30,42,.42));
+  padding: 20px;
+}
+.menu-card {
+  width: min(680px, 94vw); max-height: 94vh; overflow: auto;
+  background: linear-gradient(165deg, rgba(255,248,230,.96), rgba(255,232,196,.94));
+  color: var(--ink); border-radius: 20px; padding: 26px 36px 22px; text-align: center;
+  border: 3px double rgba(20,99,95,.55);
+  box-shadow: 0 24px 70px rgba(0,0,0,.45);
+}
+.menu-card.small { width: min(560px, 94vw); }
+.eyebrow { letter-spacing: .26em; font-size: 11px; color: var(--teal); margin: 0 0 4px; font-weight: 700; }
+.menu-card h1 { margin: 0; font-size: clamp(44px, 7vw, 68px); line-height: .95; color: #123c46; }
+.menu-card h2 { margin: 2px 0 10px; font-size: clamp(19px, 3vw, 26px); color: #b96a1b; letter-spacing: .08em; font-weight: 400; }
+.lede { font-size: 16.5px; line-height: 1.5; margin: 8px auto 16px; max-width: 560px; }
+.level-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+.level-btn {
+  font: inherit; cursor: pointer; text-align: left; width: 186px;
+  background: #fffdf4; color: var(--ink); border: 2px solid #d8c49a;
+  border-radius: 14px; padding: 10px 13px; transition: transform .12s, border-color .12s;
+}
+.level-btn:hover { transform: translateY(-2px); }
+.level-btn.selected { border-color: var(--teal); background: #e8f4ec; box-shadow: 0 6px 16px rgba(20,99,95,.22); }
+.level-btn b { display: block; font-size: 16px; }
+.level-btn small { display: block; opacity: .78; line-height: 1.45; margin-top: 3px; font-size: 12px; }
+.level-btn .dots { color: var(--gold); letter-spacing: 3px; font-size: 13px; }
+#startBtn, .debrief-actions button {
+  font: 700 19px Georgia, serif; cursor: pointer; color: #fff8e6;
+  background: linear-gradient(180deg, #1a7a72, #0f544f);
+  border: 0; border-radius: 999px; padding: 13px 42px;
+  box-shadow: 0 10px 24px rgba(15,84,79,.4);
+}
+#startBtn:hover, .debrief-actions button:hover { filter: brightness(1.12); }
+.debrief-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.debrief-actions button { font-size: 16px; padding: 11px 24px; }
+.debrief-actions button.ghost { background: transparent; color: var(--teal); border: 2px solid var(--teal); box-shadow: none; }
+.controls-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 6px 14px; margin: 18px 0 8px; font-size: 13.5px; text-align: left;
+}
+kbd {
+  font: 700 11px "Trebuchet MS", sans-serif; background: #17303c; color: #ffe9bd;
+  border-radius: 5px; padding: 2px 6px; margin-right: 3px; box-shadow: 0 2px 0 #08161d;
+}
+.fineprint { font-size: 13px; font-style: italic; opacity: .75; margin: 6px 0 0; }
+.score-grid { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 14px 0 18px; }
+.score-grid div { background: #fffdf4; border: 1px solid #d8c49a; border-radius: 12px; padding: 9px 16px; min-width: 104px; }
+.score-grid small { display: block; letter-spacing: .14em; font-size: 10px; opacity: .7; }
+.score-grid strong { font-size: 23px; color: #123c46; }
+#paused {
+  position: absolute; inset: 0; display: grid; place-content: center; text-align: center;
+  background: rgba(8, 24, 33, .55); font-size: 52px; letter-spacing: .3em; font-weight: 700;
+}
+#paused small { font-size: 15px; letter-spacing: .1em; opacity: .85; margin-top: 8px; }
+@media (max-width: 760px) {
+  .gauge { min-width: 104px; padding: 7px 8px; }
+  .gauge strong { font-size: 22px; }
+  .compass-wrap { display: none; }
+  .menu-card { padding: 20px 18px; }
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skerry Post — Dawn Courier</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="sky" width="1280" height="720" aria-label="Skerry Post flight view"></canvas>
+
+  <section id="hud" class="hidden" aria-live="polite">
+    <div class="hud-top">
+      <div class="brand-chip"><span class="stamp">✉</span><div><strong>SKERRY POST</strong><small id="routeName">First Light</small></div></div>
+      <div class="compass-wrap"><div id="compass"></div><div class="compass-needle"></div></div>
+      <div class="mail-chip"><small>MAIL RINGS</small><strong id="ringCount">0 / 5</strong></div>
+    </div>
+
+    <div class="instruments">
+      <div class="gauge"><small>AIRSPEED</small><strong id="speedRead">0</strong><span>kt</span><div class="bar"><i id="speedBar"></i></div></div>
+      <div class="gauge"><small>ALTITUDE</small><strong id="altRead">0</strong><span>ft</span><div class="bar"><i id="altBar"></i></div></div>
+      <div class="gauge"><small>HEADING</small><strong id="headRead">000°</strong><span id="windRead">wind calm</span><div class="bar wind"><i id="windBar"></i></div></div>
+      <div class="gauge fuel"><small>FUEL</small><strong id="fuelRead">100%</strong><span id="throttleRead">throttle 55%</span><div class="bar"><i id="fuelBar"></i></div></div>
+    </div>
+
+    <div id="objective"><span id="objectiveText">Thread the golden ring</span><b id="objectiveDist">— m</b></div>
+    <div id="toast" class="hidden"></div>
+    <div id="stall" class="hidden">STALL — nose down, add power</div>
+  </section>
+
+  <section id="menu">
+    <div class="menu-card">
+      <p class="eyebrow">THE ARCHIPELAGO MAIL SERVICE · EST. FIRST LIGHT</p>
+      <h1>Skerry Post</h1>
+      <h2>— Dawn Courier —</h2>
+      <p class="lede">One little seaplane, a sack of letters, and a chain of golden
+      post-rings strung between the skerries. Thread every ring, mind the fuel
+      gauge and the crosswind, then put her down gently on the home strip.</p>
+      <div class="level-row" id="levelRow"></div>
+      <button id="startBtn" type="button">Take off&nbsp; ✈</button>
+      <div class="controls-grid">
+        <span><kbd>←</kbd><kbd>→</kbd> bank &amp; turn</span>
+        <span><kbd>↑</kbd><kbd>↓</kbd> climb / descend</span>
+        <span><kbd>W</kbd><kbd>S</kbd> throttle</span>
+        <span><kbd>Mouse</kbd> steer · wheel = throttle</span>
+        <span><kbd>C</kbd> cockpit / chase</span>
+        <span><kbd>P</kbd> pause · <kbd>M</kbd> sound · <kbd>R</kbd> restart</span>
+      </div>
+      <p class="fineprint">Land below 75 kt with a gentle sink rate after the last ring. The sea is not a runway.</p>
+    </div>
+  </section>
+
+  <section id="debrief" class="hidden">
+    <div class="menu-card small">
+      <p class="eyebrow" id="debriefEyebrow">ROUTE COMPLETE</p>
+      <h1 id="debriefTitle">Mail delivered</h1>
+      <p class="lede" id="debriefText"></p>
+      <div class="score-grid" id="scoreGrid"></div>
+      <div class="debrief-actions">
+        <button id="againBtn" type="button">Fly again</button>
+        <button id="nextBtn" type="button">Next route →</button>
+        <button id="menuBtn" type="button" class="ghost">Routes</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="paused" class="hidden">PAUSED<small>press P to resume</small></div>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
